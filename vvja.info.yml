@@ -1,6 +1,6 @@
 name: 'Views Vanilla JavaScript Accordion - VVJA'
 type: module
-description: 'Displays Views results as an accessible accordion.'
+description: 'Displays Views results as an accessible accordion. <a href="https://docs.flashwebcenter.com/vvja">Documentation</a>, <a href="https://apex.flashwebcenter.com/projects/vvj/vvja/demo">Live demo</a>'
 core_version_requirement: ^11.3 || ^12
 package: VVJ
 php: 8.3

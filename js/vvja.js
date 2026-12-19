@@ -77,6 +77,7 @@
   Drupal.vvja.openPanel = (identifier, panelIndex) => {
     const el = getElement(identifier);
     if (!el || typeof el.openPanel !== 'function') {
+      // eslint-disable-next-line no-console
       console.warn(
         `VVJA: Accordion "${identifier}" not found or not yet hydrated`,
       );
@@ -88,6 +89,7 @@
   Drupal.vvja.closePanel = (identifier, panelIndex) => {
     const el = getElement(identifier);
     if (!el || typeof el.closePanel !== 'function') {
+      // eslint-disable-next-line no-console
       console.warn(
         `VVJA: Accordion "${identifier}" not found or not yet hydrated`,
       );
@@ -99,6 +101,7 @@
   Drupal.vvja.togglePanel = (identifier, panelIndex) => {
     const el = getElement(identifier);
     if (!el || typeof el.togglePanel !== 'function') {
+      // eslint-disable-next-line no-console
       console.warn(
         `VVJA: Accordion "${identifier}" not found or not yet hydrated`,
       );

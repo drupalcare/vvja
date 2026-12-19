@@ -4,6 +4,9 @@
  * previous and next). With JS off the panels still open from their headers.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * @param {Object} Drupal
+ *   The Drupal global object.
  */
 
 ((Drupal) => {

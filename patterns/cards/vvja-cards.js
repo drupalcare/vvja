@@ -4,6 +4,9 @@
  * moves to the new card's header, because the bar it was on goes away.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * @param {Object} Drupal
+ *   The Drupal global object.
  */
 
 ((Drupal) => {

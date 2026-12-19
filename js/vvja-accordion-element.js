@@ -230,7 +230,10 @@
     // Pane open/close mechanics.
     // ---------------------------------------------------------------
 
-    /** @param {Element} pane */
+    /**
+     * @param {Element} pane
+     *   The accordion pane to open.
+     */
     _openPane(pane) {
       if (!pane) {
         return;
@@ -283,7 +286,10 @@
       );
     }
 
-    /** @param {Element} pane */
+    /**
+     * @param {Element} pane
+     *   The accordion pane to close.
+     */
     _closePane(pane) {
       if (!pane) {
         return;
@@ -305,7 +311,10 @@
       this._toggleFocusableElements(p, true);
     }
 
-    /** @param {HTMLElement} button */
+    /**
+     * @param {HTMLElement} button
+     *   The accordion header button to mark active.
+     */
     _activateButton(button) {
       button.classList.add('active');
       button.removeAttribute('tabindex');
@@ -324,7 +333,10 @@
       }
     }
 
-    /** @param {HTMLElement} button */
+    /**
+     * @param {HTMLElement} button
+     *   The accordion header button to mark inactive.
+     */
     _deactivateButton(button) {
       button.classList.remove('active');
       button.setAttribute('aria-expanded', 'false');
@@ -335,7 +347,9 @@
 
     /**
      * @param {HTMLElement} button
+     *   The accordion header button that holds the plus and minus icons.
      * @param {boolean} isOpen
+     *   TRUE when the pane is open, so the minus icon shows.
      */
     _updateToggleIndicator(button, isOpen) {
       const toggle = button.querySelector('.single-toggle');
@@ -348,7 +362,9 @@
 
     /**
      * @param {Element|null} element
+     *   The icon to show or hide; nothing happens when it is NULL.
      * @param {boolean} isHidden
+     *   TRUE to hide the icon from view and from assistive technology.
      */
     _toggleAriaHidden(element, isHidden) {
       if (!element) {
@@ -360,7 +376,9 @@
 
     /**
      * @param {HTMLElement} pane
+     *   The accordion pane whose controls change.
      * @param {boolean} shouldDisable
+     *   TRUE to make the pane inert as it closes, FALSE to restore it.
      */
     _toggleFocusableElements(pane, shouldDisable) {
       // `inert` takes a closed pane's controls out of the Tab order and the
@@ -431,7 +449,10 @@
       this._updateDeepLinkHash(p);
     };
 
-    /** @param {'expand' | 'collapse'} action */
+    /**
+     * @param {'expand' | 'collapse'} action
+     *   Whether to open every pane or close every pane.
+     */
     _handleGlobalToggle(action) {
       if (!this._inner) {
         return;
@@ -605,7 +626,10 @@
       });
     }
 
-    /** @param {HTMLElement} pane */
+    /**
+     * @param {HTMLElement} pane
+     *   The pane whose open state is written to the URL hash.
+     */
     _updateDeepLinkHash(pane) {
       if (!this._inner) {
         return;

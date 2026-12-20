@@ -88,6 +88,7 @@
     /**
      * @param {number} panelIndex 1-based.
      * @return {boolean}
+     *   TRUE when the panel exists and is open, FALSE when it does not exist.
      */
     openPanel(panelIndex) {
       const button = this._getButton(panelIndex);
@@ -108,6 +109,7 @@
     /**
      * @param {number} panelIndex 1-based.
      * @return {boolean}
+     *   TRUE when the panel exists and is closed, FALSE when it does not exist.
      */
     closePanel(panelIndex) {
       const button = this._getButton(panelIndex);
@@ -128,6 +130,7 @@
     /**
      * @param {number} panelIndex 1-based.
      * @return {boolean}
+     *   TRUE when the panel's button was clicked, FALSE when it does not exist.
      */
     togglePanel(panelIndex) {
       const button = this._getButton(panelIndex);
@@ -158,6 +161,7 @@
 
     /**
      * @return {number}
+     *   The number of panels, 0 before the buttons are wired.
      */
     getTotalPanels() {
       return this._buttons?.length ?? 0;
@@ -655,6 +659,7 @@
     /**
      * @param {number} panelIndex 1-based.
      * @return {HTMLElement | null}
+     *   The panel's trigger button, or null when the index is out of range.
      */
     _getButton(panelIndex) {
       if (

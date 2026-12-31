@@ -10,6 +10,12 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.1.1] — 2026-12-31
+
+### Fixed
+
+- Pattern Agenda: the line beside each item draws itself as the page scrolls. Boxes around it cut the effect off from the page scroll. Browsers without scroll-driven animations and visitors who prefer reduced motion see no movement, as before.
+
 ## [2.1.0] — 2026-11-27
 
 First release from the new `2.1.x` branch. Covers everything since 2.0.1, the last published release.

@@ -71,13 +71,20 @@
   background: var(--vvja-chip-bg);
 }
 @supports (animation-timeline: view()) {
-  .vvj-pattern.vvja.vvj-pattern--vvja-agenda .vvja-item::before {
-    animation: vvja-agenda-draw linear both;
-    background:
-      linear-gradient(var(--vvj-ink), var(--vvj-ink)) top / 100% 0 no-repeat,
-      var(--vvj-line);
-    animation-timeline: view();
-    animation-range: entry 40% cover 55%;
+  @media (prefers-reduced-motion: no-preference) {
+    /* overflow: hidden makes these boxes scroll containers, and view() then
+       measures against them instead of the page: the effect never plays. */
+    .vvj-pattern.vvja.vvj-pattern--vvja-agenda {
+      overflow: clip;
+    }
+    .vvj-pattern.vvja.vvj-pattern--vvja-agenda .vvja-item::before {
+      animation: vvja-agenda-draw linear both;
+      background:
+        linear-gradient(var(--vvj-ink), var(--vvj-ink)) top / 100% 0 no-repeat,
+        var(--vvj-line);
+      animation-timeline: view();
+      animation-range: entry 40% cover 55%;
+    }
   }
 }
 @keyframes vvja-agenda-draw {

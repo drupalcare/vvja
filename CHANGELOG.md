@@ -10,6 +10,10 @@ Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- VVJ Core 2.1.1 or newer is required. Composer updates it together with this module.
+
 ### Fixed
 
 - **Row class** works: the class is printed on each accordion item. Tokens in it, and keeping it when the format settings are saved, need a VVJ Core release newer than 2.1.0. A site with its own copy of `views-view-vvja.html.twig` must add the row attributes to that copy, as in the module's template.

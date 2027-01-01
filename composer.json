@@ -3,7 +3,7 @@
     "description": "Provides an accordion format for Drupal Views, written in vanilla JavaScript.",
     "type": "drupal-module",
     "license": "GPL-2.0-or-later",
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true,
     "authors": [
         {

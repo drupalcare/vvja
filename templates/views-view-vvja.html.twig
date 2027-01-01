@@ -91,7 +91,7 @@
     {# Fields are joined with a space so the accessible name reads as words.
        Site content: printed as is, never passed through t(). #}
     {% set button_label = button_content|replace({'</div>': ' </div>', '</p>': ' </p>', '</h2>': ' </h2>', '</h3>': ' </h3>', '</h4>': ' </h4>', '<br': ' <br'})|striptags|trim %}
-    <div id="vvja-item-{{ unique_id }}-{{ key + 1 }}" class="vvja-item {{ is_expanded ? 'opened' : 'closed' }}">
+    <div id="vvja-item-{{ unique_id }}-{{ key + 1 }}"{{ row.attributes.addClass('vvja-item', is_expanded ? 'opened' : 'closed') }}>
 
       {# Always a button: Space and Enter both work and it is announced as a
          button. With deep links on, the JS writes the #accordion-ID-N hash. #}

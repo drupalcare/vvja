@@ -139,6 +139,77 @@ final class AccordionBehaviorTest extends WebDriverTestBase {
   }
 
   /**
+   * An address opens its own panel, not that of a name that starts alike.
+   */
+  public function testNamesThatStartAlikeStayApart(): void {
+    $this->config('views.view.vvja_example')
+      ->set('display.default.display_options.style.options.enable_deeplink', TRUE)
+      ->set('display.default.display_options.style.options.deeplink_identifier', 'team')
+      ->save();
+    $this->drupalGet('<front>');
+    $this->assertJsCondition("document.querySelector('vvja-accordion').hydrated === true", 10000);
+    $this->getSession()->executeScript(
+      "window.first = document.querySelector('vvja-accordion');"
+      . " window.second = first.cloneNode(true);"
+      . " second.id = 'second';"
+      . " second.setAttribute('data-eager', '');"
+      . " second.querySelectorAll('[data-deeplink-id]').forEach((el) => { el.dataset.deeplinkId = 'team-2'; });"
+      . " window.isOpen = (el, n) => el.querySelectorAll('.vvja-button')[n - 1].getAttribute('aria-expanded') === 'true';"
+      . " document.body.append(second);"
+    );
+    $this->assertJsCondition("second.hydrated === true");
+    // The first accordion would open its panel 2 before this one opens 3.
+    $this->getSession()->executeScript("window.location.hash = '#accordion-team-2-3';");
+    $this->assertJsCondition("isOpen(second, 3)");
+    $this->assertFalse($this->getSession()->evaluateScript("isOpen(first, 2)"));
+    // Control: the shorter name still has its own addresses.
+    $this->getSession()->executeScript("window.location.hash = '#accordion-team-2';");
+    $this->assertJsCondition("isOpen(first, 2)");
+
+    // Text after the number is fine, except more of a name and its number.
+    $rows = [
+      '3?utm_source=mail' => 3,
+      '3?utm_id=a-2' => 3,
+      '3/' => 3,
+      '3x' => 3,
+      '3-foo' => 3,
+      '3x-2' => 1,
+      '3_b-2' => 1,
+    ];
+    foreach ($rows as $rest => $item) {
+      $this->getSession()->executeScript("window.location.hash = '#accordion-team-1';");
+      $this->assertJsCondition("isOpen(first, 1)");
+      $this->getSession()->executeScript(
+        "window.arrived = false;"
+        . " window.addEventListener('hashchange', () => { window.arrived = true; }, {once: true});"
+        . " window.location.hash = '#accordion-team-$rest';"
+      );
+      $this->assertJsCondition("window.arrived && isOpen(first, $item)", 10000, $rest);
+    }
+  }
+
+  /**
+   * A key with Alt, Ctrl or Meta is left to the browser.
+   */
+  public function testBrowserShortcutsAreLeftAlone(): void {
+    $this->drupalGet('<front>');
+    $this->assertJsCondition("document.querySelector('vvja-accordion').hydrated === true", 10000);
+    $this->getSession()->executeScript(
+      "window.buttons = document.querySelectorAll('vvja-accordion .vvja-button');"
+      . " buttons[1].focus();"
+      . " window.press = (key, more) => document.activeElement.dispatchEvent("
+      . "new KeyboardEvent('keydown', {key: key, bubbles: true, cancelable: true, ...more}));"
+    );
+    foreach (['ArrowDown', 'ArrowUp', 'Home', 'End'] as $key) {
+      foreach (['altKey', 'ctrlKey', 'metaKey'] as $modifier) {
+        $this->assertTrue($this->getSession()->evaluateScript("press('" . $key . "', {" . $modifier . ": true}) && document.activeElement === buttons[1]"), $modifier . ' ' . $key);
+      }
+    }
+    // Control: the plain key moves.
+    $this->assertTrue($this->getSession()->evaluateScript("!press('ArrowDown', {}) && document.activeElement === buttons[2]"));
+  }
+
+  /**
    * The Drupal.Vvj namespace loads and the accordion element registers.
    *
    * Guards the contract introduced when VVJ moved from ES module imports

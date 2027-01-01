@@ -1,6 +1,6 @@
 {
     "name": "drupal/vvja",
-    "description": "Provides a vanilla-JavaScript Accordion format for Views. APEX-grade v2 — SDC component, OOP hooks, dynamic library loading, AAA-leaning a11y, CSS-variable bridge to APEX themes.",
+    "description": "Provides an accordion format for Drupal Views, written in vanilla JavaScript.",
     "type": "drupal-module",
     "license": "GPL-2.0-or-later",
     "minimum-stability": "stable",

@@ -16,9 +16,10 @@ views.style.views_vvja:
       label: 'Default expand behavior'
       constraints:
         Choice:
-          - none
-          - first
-          - all
+          choices:
+            - none
+            - first
+            - all
     transition_speed:
       type: float
       label: 'Transition speed in seconds'
@@ -27,13 +28,14 @@ views.style.views_vvja:
       label: 'Animation type'
       constraints:
         Choice:
-          - none
-          - a-top
-          - a-bottom
-          - a-left
-          - a-right
-          - a-zoom
-          - a-fade
+          choices:
+            - none
+            - a-top
+            - a-bottom
+            - a-left
+            - a-right
+            - a-zoom
+            - a-fade
     enable_css:
       type: boolean
       label: 'Enable CSS library'
